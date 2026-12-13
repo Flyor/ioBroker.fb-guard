@@ -140,8 +140,7 @@ export async function checkSettings(
         }
         if (i === 1) {
             const wps = await tryCall(ctx, svc, 'X_AVM-DE_GetWPSInfo');
-            const mode = (wps?.['NewX_AVM-DE_WPSMode'] || '').toLowerCase();
-            if (mode && !['stop', 'off', 'disabled'].includes(mode)) {
+            if (String(wps?.['NewX_AVM-DE_WPSEnabled'] ?? '') === '1') {
                 findings.push({
                     id: 'wlan:wps',
                     category: 'settings',
