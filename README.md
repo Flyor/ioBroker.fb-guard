@@ -61,7 +61,7 @@ FRITZ!, FRITZ!Box, FRITZ!OS and MyFRITZ! are trademarks of FRITZ! GmbH. This pro
     Placeholder for the next version (at the beginning of the line):
     ### **WORK IN PROGRESS**
 -->
-### **WORK IN PROGRESS**
+### 0.1.4 (2026-12-20)
 * (Flyor) Notifications via Matrix (adapter matrix-org)
 * (jolichter) WPS is recognized correctly, before it could be reported the wrong way round
 * (Flyor) The overview is no longer sent twice on the same day

@@ -1,8 +1,21 @@
 {
   "common": {
     "name": "fb-guard",
-    "version": "0.1.3",
+    "version": "0.1.4",
     "news": {
+      "0.1.4": {
+        "en": "Notifications via Matrix (adapter matrix-org)\nWPS is recognized correctly, before it could be reported the wrong way round\nThe overview is no longer sent twice on the same day\nThe settings page shows a clear hint instead of an error in the log while address, user or password are missing",
+        "de": "Meldungen über Matrix (Adapter Matrix-org)\nWPS wird korrekt erkannt, bevor es falsch gemeldet werden kann\nDie Übersicht wird nicht mehr zweimal am Tag versendet\nDie Einstellungsseite zeigt keinen Fehler im Log, obwohl Adresse, Nutzer oder Passwort fehlen",
+        "ru": "Уведомления через матрицу (адаптер matrix-org)\nWPS распознается правильно, прежде чем о нем может быть сообщено не так\nОбзор больше не отправляется дважды в один и тот же день\nНа странице настроек вместо ошибки в журнале отображается четкая подсказка, а не ошибка, если адрес, пользователь или пароль отсутствуют",
+        "pt": "Notificações via Matrix (adaptador matrix-org)\nO WPS é reconhecido corretamente antes de ser reportado de forma errada\nA visão geral não é mais enviada no mesmo dia\nA página de configurações mostra uma dica clara em vez de um erro no log sem endereço, usuário ou senha",
+        "nl": "Meldingen via Matrix (adapter matrix-org)\nWPS wordt correct herkend, voordat het op de verkeerde manier kan worden gemeld\nHet overzicht wordt niet langer twee keer op dezelfde dag verzonden\nOp de instellingenpagina wordt een duidelijke hint weergegeven in plaats van een fout in het logboek, terwijl het adres, de gebruiker of het wachtwoord ontbreken",
+        "fr": "Notifications via Matrix (adapter matrix-org)\nLe WPS est reconnu correctement, avant qu'il ne soit signalé dans le mauvais sens\nL'aperçu n'est plus envoyé deux fois le même jour\nLa page des paramètres affiche un indice clair au lieu d'une erreur s'il manque une adresse, un identifiant ou un mot de passe",
+        "it": "Notifiche via Matrix (adapter matrix-org)\nIl WPS è riconosciuto correttamente, prima che venga segnalato male\nIl riepilogo non viene più inviato due volte\nLa pagina delle impostazioni mostra un chiaro suggerimento e non un errore",
+        "es": "Notificaciones vía Matrix (adapter matrix-org)\nEl WPS se reconoce correctamente, antes de que se pueda denunciar al revés\nEl resumen ya no se envía dos veces el mismo día\nLa página de ajustes muestra una pista clara en lugar de un error en el registro si falta la dirección, el usuario o la contraseña",
+        "pl": "Powiadomienia za pośrednictwem Matrix (adapter matrix-org)\nWPS jest rozpoznawany poprawnie, zanim będzie mógł zostać zgłoszony w niewłaściwy sposób\nPrzegląd nie jest już wysyłany dwa razy tego samego dnia\nStrona ustawień pokazuje wyraźną wskazówkę zamiast błędu w dzienniku, gdy brakuje adresu, użytkownika lub hasła",
+        "uk": "Повідомлення через Matrix (адаптер matrix-org)\nWPS розпізнається правильно, перш ніж про нього можна було повідомити неправильним чином\nОгляд більше не надсилається двічі в один день\nНа сторінці налаштувань відображається чітка підказка замість помилки в журналі, коли адреса, користувач або пароль відсутні",
+        "zh-cn": "通过 Matrix（适配器 matrix-org）发送通知\n在错误地报告之前，WPS 可以被正确识别\n概览不再在同一天发送两次\n丢失地址、用户或密码时，设置页面会显示明确的提示而不是日志中的错误"
+      },
       "0.1.3": {
         "en": "Messages and states are available in all ioBroker languages\nSummaries and vendor checks run at a random time, so not all systems access the services at once",
         "de": "Meldungen und Datenpunkte gibt es in allen ioBroker-Sprachen\nZusammenfassungen und Herstellerprüfungen laufen zu einem zufälligen Zeitpunkt, damit nicht alle Systeme gleichzeitig auf die Dienste zugreifen",
