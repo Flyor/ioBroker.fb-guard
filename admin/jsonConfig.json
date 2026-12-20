@@ -14,7 +14,7 @@
                 },
                 "_t2": {
                     "type": "staticText",
-                    "text": "fb-guard regularly checks your FRITZ!Box for failed logins, open ports, outdated firmware and weak settings, and tells you via Telegram or e-mail.",
+                    "text": "fb-guard regularly checks your FRITZ!Box for failed logins, open ports, outdated firmware and weak settings, and tells you via Telegram, e-mail or Matrix.",
                     "xs": 12,
                     "newLine": true,
                     "sm": 12,
@@ -292,6 +292,28 @@
                     "lg": 4,
                     "xl": 4
                 },
+                "matrixEnabled": {
+                    "type": "checkbox",
+                    "label": "Matrix",
+                    "xs": 12,
+                    "newLine": true,
+                    "sm": 12,
+                    "md": 12,
+                    "lg": 12,
+                    "xl": 12
+                },
+                "matrixInstance": {
+                    "type": "instance",
+                    "adapter": "matrix-org",
+                    "label": "Matrix instance",
+                    "hidden": "!data.matrixEnabled",
+                    "xs": 12,
+                    "sm": 6,
+                    "md": 4,
+                    "newLine": true,
+                    "lg": 4,
+                    "xl": 4
+                },
                 "minSeverity": {
                     "type": "select",
                     "label": "Notify from",
@@ -356,7 +378,7 @@
                     "label": "Send test message",
                     "variant": "contained",
                     "showProcess": true,
-                    "jsonData": "{\"telegramEnabled\": ${JSON.stringify(data.telegramEnabled)}, \"telegramInstance\": ${JSON.stringify(data.telegramInstance)}, \"telegramUser\": ${JSON.stringify(data.telegramUser)}, \"emailEnabled\": ${JSON.stringify(data.emailEnabled)}, \"emailInstance\": ${JSON.stringify(data.emailInstance)}, \"emailTo\": ${JSON.stringify(data.emailTo)}}",
+                    "jsonData": "{\"telegramEnabled\": ${JSON.stringify(data.telegramEnabled)}, \"telegramInstance\": ${JSON.stringify(data.telegramInstance)}, \"telegramUser\": ${JSON.stringify(data.telegramUser)}, \"emailEnabled\": ${JSON.stringify(data.emailEnabled)}, \"emailInstance\": ${JSON.stringify(data.emailInstance)}, \"emailTo\": ${JSON.stringify(data.emailTo)}, \"matrixEnabled\": ${JSON.stringify(data.matrixEnabled)}, \"matrixInstance\": ${JSON.stringify(data.matrixInstance)}}",
                     "xs": 12,
                     "sm": 6,
                     "md": 4,
@@ -688,7 +710,7 @@
                 "_sendSummary": {
                     "type": "sendTo",
                     "command": "sendSummary",
-                    "label": "Send overview to Telegram / e-mail",
+                    "label": "Send overview now",
                     "variant": "outlined",
                     "showProcess": true,
                     "jsonData": "{\"confirmations\": ${JSON.stringify(data.confirmations)}}",

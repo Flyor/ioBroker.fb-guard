@@ -1,5 +1,6 @@
 import type { AdapterInstance } from '@iobroker/adapter-core';
 import { SEVERITY_RANK, type Severity } from './findings';
+import { t } from './i18n';
 
 export interface NotifyConfig {
     telegramEnabled: boolean;
@@ -8,6 +9,8 @@ export interface NotifyConfig {
     emailEnabled: boolean;
     emailInstance: string;
     emailTo: string;
+    matrixEnabled: boolean;
+    matrixInstance: string;
     minSeverity: Severity;
 }
 
@@ -22,6 +25,8 @@ const ICON: Record<Severity, string> = { info: 'ℹ️', warning: '⚠️', crit
 /** Telegram allows 4096 characters, leave room for the title and the HTML entities. */
 const MAX_TELEGRAM = 3500;
 const MAX_MAIL = 20_000;
+/** A Matrix event may have 64 KB including its envelope. */
+const MAX_MATRIX = 10_000;
 
 function escapeHtml(s: string): string {
     return s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]!);
@@ -44,14 +49,15 @@ export class Notifier {
     public get configured(): boolean {
         return (
             (this.cfg.telegramEnabled && !!this.cfg.telegramInstance) ||
-            (this.cfg.emailEnabled && !!this.cfg.emailInstance)
+            (this.cfg.emailEnabled && !!this.cfg.emailInstance) ||
+            (this.cfg.matrixEnabled && !!this.cfg.matrixInstance)
         );
     }
 
     /**
      * Hands the message to the target adapter. Resolves when it answers, rejects on an error or when it does not answer in time.
      */
-    private deliver(instance: string, msg: Record<string, unknown>, timeoutMs = 20_000): Promise<void> {
+    private deliver(instance: string, msg: string | Record<string, unknown>, timeoutMs = 20_000): Promise<void> {
         return new Promise((resolve, reject) => {
             this.adapter.sendTo(
                 instanceId(instance),
@@ -70,6 +76,19 @@ export class Notifier {
                 { timeout: timeoutMs },
             );
         });
+    }
+
+    /**
+     * The Matrix adapter confirms every message, even if it is offline, so check the connection first.
+     * It only answers to plain text, not to HTML.
+     */
+    private async deliverMatrix(text: string): Promise<void> {
+        const id = instanceId(this.cfg.matrixInstance);
+        const state = await this.adapter.getForeignStateAsync(`${id}.info.connection`);
+        if (!state?.val) {
+            throw new Error(t('%s is not connected to the Matrix server.', id));
+        }
+        await this.deliver(id, text);
     }
 
     /**
@@ -103,6 +122,9 @@ export class Notifier {
                 msg.to = this.cfg.emailTo;
             }
             jobs.push(this.deliver(this.cfg.emailInstance, msg));
+        }
+        if (this.cfg.matrixEnabled && this.cfg.matrixInstance) {
+            jobs.push(this.deliverMatrix(`${ICON[severity]} ${oneLineTitle}\n${cut(text, MAX_MATRIX)}`));
         }
         for (const r of await Promise.allSettled(jobs)) {
             if (r.status === 'fulfilled') {

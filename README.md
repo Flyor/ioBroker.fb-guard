@@ -8,7 +8,7 @@
 
 **Tests:** ![Test and Release](https://github.com/Flyor/ioBroker.fb-guard/workflows/Test%20and%20Release/badge.svg)
 
-Keeps an eye on the security of your [FRITZ!Box](https://fritz.com) and tells you via Telegram or e-mail when something looks wrong.
+Keeps an eye on the security of your [FRITZ!Box](https://fritz.com) and tells you via Telegram, e-mail or Matrix when something looks wrong.
 
 [German documentation](docs/de/README.md)
 
@@ -36,9 +36,9 @@ The adapter only reads. It never changes anything on the box and only talks to y
 1. Install the adapter and open the settings. The tabs guide you through it.
 2. Create a separate user on the box for the adapter, with only the right "FRITZ!Box Settings" and without internet access.
 3. Click "Test connection".
-4. Choose Telegram and/or e-mail and send a test message.
+4. Choose Telegram, e-mail and/or Matrix and send a test message.
 
-All findings are listed in the settings, tab "Findings", each with an explanation. Findings that are intended (for example a port forwarding you set up yourself) can be ticked there and are no longer reported. If anything about them changes, you get notified again. Optionally you get an overview of everything open via Telegram or e-mail, daily or weekly.
+All findings are listed in the settings, tab "Findings", each with an explanation. Findings that are intended (for example a port forwarding you set up yourself) can be ticked there and are no longer reported. If anything about them changes, you get notified again. Optionally you get an overview of everything open via Telegram, e-mail or Matrix, daily or weekly.
 
 ## Security and privacy
 
@@ -62,6 +62,7 @@ FRITZ!, FRITZ!Box, FRITZ!OS and MyFRITZ! are trademarks of FRITZ! GmbH. This pro
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (Flyor) Notifications via Matrix (adapter matrix-org)
 * (Flyor) The overview is no longer sent twice on the same day
 * (Flyor) The settings page shows a clear hint instead of an error in the log while address, user or password are missing
 

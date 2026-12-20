@@ -158,6 +158,8 @@
     "emailEnabled": false,
     "emailInstance": "",
     "emailTo": "",
+    "matrixEnabled": false,
+    "matrixInstance": "",
     "minSeverity": "warning",
     "notifyResolved": false
   },

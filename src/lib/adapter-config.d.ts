@@ -29,6 +29,8 @@ declare global {
             emailEnabled: boolean;
             emailInstance: string;
             emailTo: string;
+            matrixEnabled: boolean;
+            matrixInstance: string;
             minSeverity: 'info' | 'warning' | 'critical';
             notifyResolved: boolean;
         }

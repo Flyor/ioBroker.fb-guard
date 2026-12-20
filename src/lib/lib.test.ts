@@ -21,6 +21,7 @@ import { FindingStore, type Finding } from './findings';
 import { initI18n, locale, t } from './i18n';
 import { classifyIp, ipInList, parseIpList } from './ip';
 import { explainByName, explainPort } from './knowledge/ports';
+import { Notifier } from './notify';
 import { findingsHtml, summaryMessage } from './render';
 import { nextSummary, summaryOffset } from './schedule';
 import { classify, freshEvents, parseDeviceLog, parseDeviceLogXml } from './logparser';
@@ -422,6 +423,48 @@ describe('settings', () => {
         const xml = '<List><Username last_user="1">admin</Username><Username>fb-guard</Username></List>';
         assert.deepEqual(parseUserList(xml), ['admin', 'fb-guard']);
         assert.deepEqual(parseUserList(''), []);
+    });
+});
+
+describe('matrix', () => {
+    const setup = (connected: boolean): { notifier: Notifier; sent: unknown[][] } => {
+        const sent: unknown[][] = [];
+        const adapter = {
+            log: { warn: () => undefined },
+            getForeignStateAsync: (id: string) =>
+                Promise.resolve(id === 'matrix-org.0.info.connection' ? { val: connected } : null),
+            sendTo: (to: string, cmd: string, msg: unknown, cb: (res: unknown) => void) => {
+                sent.push([to, cmd, msg]);
+                cb('Message computed');
+            },
+        };
+        const notifier = new Notifier(adapter as unknown as ConstructorParameters<typeof Notifier>[0], {
+            telegramEnabled: false,
+            telegramInstance: '',
+            telegramUser: '',
+            emailEnabled: false,
+            emailInstance: '',
+            emailTo: '',
+            matrixEnabled: true,
+            matrixInstance: 'system.adapter.matrix-org.0',
+            minSeverity: 'warning',
+        });
+        return { notifier, sent };
+    };
+
+    it('sends plain text', async () => {
+        const { notifier, sent } = setup(true);
+        assert.equal(notifier.configured, true);
+        assert.deepEqual(await notifier.send('warning', 'Title', '<b>x</b>'), { sent: 1, errors: [] });
+        assert.deepEqual(sent, [['matrix-org.0', 'send', '⚠️ Title\n<b>x</b>']]);
+    });
+
+    it('reports an error while the Matrix adapter is offline', async () => {
+        const { notifier, sent } = setup(false);
+        const res = await notifier.send('warning', 'Title', 'x');
+        assert.equal(res.sent, 0);
+        assert.equal(res.errors.length, 1);
+        assert.deepEqual(sent, []);
     });
 });
 

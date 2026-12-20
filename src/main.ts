@@ -73,6 +73,8 @@ class FbGuard extends utils.Adapter {
         emailEnabled: false,
         emailInstance: '',
         emailTo: '',
+        matrixEnabled: false,
+        matrixInstance: '',
         minSeverity: 'critical',
     });
     /** Jobs that wait in the queue, so a tick or button press does not add the same job twice. */
@@ -122,6 +124,8 @@ class FbGuard extends utils.Adapter {
             emailEnabled: !!this.config.emailEnabled,
             emailInstance: this.config.emailInstance ?? '',
             emailTo: this.config.emailTo ?? '',
+            matrixEnabled: !!this.config.matrixEnabled,
+            matrixInstance: this.config.matrixInstance ?? '',
             minSeverity: this.config.minSeverity || 'warning',
         });
 
@@ -784,6 +788,8 @@ class FbGuard extends utils.Adapter {
                         emailEnabled: !!data.emailEnabled,
                         emailInstance: String(data.emailInstance ?? ''),
                         emailTo: String(data.emailTo ?? ''),
+                        matrixEnabled: !!data.matrixEnabled,
+                        matrixInstance: String(data.matrixInstance ?? ''),
                         minSeverity: 'info',
                     });
                     if (!n.configured) {
