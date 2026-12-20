@@ -228,6 +228,7 @@
     "Test message: notifications work.": "Wiadomość testowa: powiadomienia działają.",
     "Test message sent.": "Wiadomość testowa została wysłana.",
     "Not connected to the box.": "Brak połączenia z routerem.",
+    "Please enter address, user and password first and save.": "Najpierw wprowadź adres, użytkownika i hasło, a następnie zapisz.",
     "No notification set up (save first).": "Brak skonfigurowanego powiadomienia (najpierw zapisz).",
     "You changed ticks but did not save yet. Please click \"Save\" first, otherwise the overview still shows the old state.": "Zmieniono zaznaczenia, ale jeszcze ich nie zapisano. Kliknij najpierw \"Zapisz\" na dole, inaczej przegląd nadal pokazuje stary stan.",
     "Overview sent.": "Przegląd został wysłany.",

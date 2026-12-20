@@ -228,6 +228,7 @@
     "Test message: notifications work.": "Testbericht: meldingen werken.",
     "Test message sent.": "Testbericht verzonden.",
     "Not connected to the box.": "Geen verbinding met de box.",
+    "Please enter address, user and password first and save.": "Vul eerst adres, gebruiker en wachtwoord in en sla op.",
     "No notification set up (save first).": "Geen melding ingesteld (sla eerst op).",
     "You changed ticks but did not save yet. Please click \"Save\" first, otherwise the overview still shows the old state.": "Je hebt vinkjes gewijzigd maar nog niet opgeslagen. Klik eerst onderaan op \"Opslaan\", anders toont het overzicht nog de oude stand.",
     "Overview sent.": "Overzicht verzonden.",

@@ -228,6 +228,7 @@
     "Test message: notifications work.": "Mensaje de prueba: las notificaciones funcionan.",
     "Test message sent.": "Mensaje de prueba enviado.",
     "Not connected to the box.": "Sin conexión con la FRITZ!Box.",
+    "Please enter address, user and password first and save.": "Introduzca primero la dirección, el usuario y la contraseña y guarde.",
     "No notification set up (save first).": "No hay ninguna notificación configurada (guarda primero).",
     "You changed ticks but did not save yet. Please click \"Save\" first, otherwise the overview still shows the old state.": "Has cambiado casillas, pero aún no has guardado. Haz clic primero en \"Guardar\"; de lo contrario, el resumen seguirá mostrando el estado anterior.",
     "Overview sent.": "Resumen enviado.",

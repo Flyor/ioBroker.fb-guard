@@ -228,6 +228,7 @@
     "Test message: notifications work.": "Testnachricht: Benachrichtigungen funktionieren.",
     "Test message sent.": "Testnachricht wurde verschickt.",
     "Not connected to the box.": "Keine Verbindung zur Box.",
+    "Please enter address, user and password first and save.": "Bitte zuerst Adresse, Benutzer und Passwort eintragen und speichern.",
     "No notification set up (save first).": "Keine Benachrichtigung eingerichtet (erst speichern).",
     "You changed ticks but did not save yet. Please click \"Save\" first, otherwise the overview still shows the old state.": "Du hast Haken geändert, aber noch nicht gespeichert. Bitte erst unten auf \"Speichern\" klicken, sonst enthält die Übersicht noch den alten Stand.",
     "Overview sent.": "Übersicht wurde verschickt.",

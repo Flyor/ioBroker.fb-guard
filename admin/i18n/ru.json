@@ -228,6 +228,7 @@
     "Test message: notifications work.": "Тестовое сообщение: уведомления работают.",
     "Test message sent.": "Тестовое сообщение отправлено.",
     "Not connected to the box.": "Нет соединения с роутером.",
+    "Please enter address, user and password first and save.": "Сначала введите адрес, пользователя и пароль и сохраните.",
     "No notification set up (save first).": "Уведомления не настроены (сначала сохраните).",
     "You changed ticks but did not save yet. Please click \"Save\" first, otherwise the overview still shows the old state.": "Вы изменили флажки, но ещё не сохранили. Сначала нажмите \"Сохранить\", иначе в обзоре останется старое состояние.",
     "Overview sent.": "Обзор отправлен.",

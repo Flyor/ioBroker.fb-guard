@@ -228,6 +228,7 @@
     "Test message: notifications work.": "Test message: notifications work.",
     "Test message sent.": "Test message sent.",
     "Not connected to the box.": "Not connected to the box.",
+    "Please enter address, user and password first and save.": "Please enter address, user and password first and save.",
     "No notification set up (save first).": "No notification set up (save first).",
     "You changed ticks but did not save yet. Please click \"Save\" first, otherwise the overview still shows the old state.": "You changed ticks but did not save yet. Please click \"Save\" first, otherwise the overview still shows the old state.",
     "Overview sent.": "Overview sent.",

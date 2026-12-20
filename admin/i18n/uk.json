@@ -228,6 +228,7 @@
     "Test message: notifications work.": "Тестове повідомлення: сповіщення працюють.",
     "Test message sent.": "Тестове повідомлення надіслано.",
     "Not connected to the box.": "Немає з'єднання з роутером.",
+    "Please enter address, user and password first and save.": "Спочатку введіть адресу, користувача та пароль і збережіть.",
     "No notification set up (save first).": "Сповіщення не налаштовано (спочатку збережіть).",
     "You changed ticks but did not save yet. Please click \"Save\" first, otherwise the overview still shows the old state.": "Ви змінили прапорці, але ще не зберегли. Спочатку натисніть \"Зберегти\", інакше в огляді залишиться старий стан.",
     "Overview sent.": "Огляд надіслано.",

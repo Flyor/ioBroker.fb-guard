@@ -129,7 +129,7 @@ class FbGuard extends utils.Adapter {
         this.subscribeStates('findings.unacknowledge');
         this.subscribeStates('actions.runNow');
 
-        if (!this.config.host || !this.config.username || !this.config.password) {
+        if (!this.setupComplete()) {
             this.log.warn(
                 'Setup not finished: please enter the FRITZ!Box address, user and password in the adapter settings.',
             );
@@ -299,8 +299,19 @@ class FbGuard extends utils.Adapter {
         }, 'all');
     }
 
+    private setupComplete(): boolean {
+        return !!(this.config.host?.trim() && this.config.username && this.config.password);
+    }
+
+    private notConnectedText(): string {
+        return this.setupComplete()
+            ? t('Not connected to the box.')
+            : t('Please enter address, user and password first and save.');
+    }
+
     private async getClient(): Promise<Tr064Client | undefined> {
-        if (this.blocked) {
+        // the settings page asks for data before anything has been saved
+        if (this.blocked || !this.setupComplete()) {
             return undefined;
         }
         if (!this.client) {
@@ -633,7 +644,7 @@ class FbGuard extends utils.Adapter {
         const short = id.slice(this.namespace.length + 1);
         if (short === 'actions.runNow') {
             await this.setState(short, false, true);
-            if (!this.config.host || !this.config.username || !this.config.password) {
+            if (!this.setupComplete()) {
                 this.log.info('Run now ignored: the setup is not finished yet.');
                 return;
             }
@@ -796,7 +807,7 @@ class FbGuard extends utils.Adapter {
                         return true;
                     });
                     // changing the stamp makes the report view below the button reload
-                    reply(done ? { native: { _diagStamp: Date.now() } } : { error: t('Not connected to the box.') });
+                    reply(done ? { native: { _diagStamp: Date.now() } } : { error: this.notConnectedText() });
                     break;
                 }
                 case 'diagnosticsText': {
@@ -818,7 +829,7 @@ class FbGuard extends utils.Adapter {
                         return esc(describeHosts(hosts)).replace(/\n/g, '<br>');
                     });
                     if (html === undefined) {
-                        reply({ text: t('Not connected to the box.') });
+                        reply({ text: this.notConnectedText() });
                         break;
                     }
                     this.devicesCache = { at: Date.now(), html };

@@ -228,6 +228,7 @@
     "Test message: notifications work.": "测试消息:通知功能正常。",
     "Test message sent.": "测试消息已发送。",
     "Not connected to the box.": "未连接到路由器。",
+    "Please enter address, user and password first and save.": "请先输入地址、用户名和密码并保存。",
     "No notification set up (save first).": "未设置通知(请先保存)。",
     "You changed ticks but did not save yet. Please click \"Save\" first, otherwise the overview still shows the old state.": "您更改了勾选项但尚未保存。请先点击\"保存\",否则概览仍会显示旧状态。",
     "Overview sent.": "概览已发送。",
