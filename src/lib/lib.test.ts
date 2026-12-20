@@ -15,7 +15,7 @@ import {
     parseVendorDate,
     parseVendorInfo,
 } from './checks/firmware';
-import { parseUserList } from './checks/settings';
+import { checkSettings, parseUserList } from './checks/settings';
 import { maskLogLine, maskText, redact } from './diagnostics';
 import { FindingStore, type Finding } from './findings';
 import { initI18n, locale, t } from './i18n';
@@ -423,6 +423,26 @@ describe('settings', () => {
         const xml = '<List><Username last_user="1">admin</Username><Username>fb-guard</Username></List>';
         assert.deepEqual(parseUserList(xml), ['admin', 'fb-guard']);
         assert.deepEqual(parseUserList(''), []);
+    });
+
+    it('reads WPS from the status, not from the mode', async () => {
+        const reported = async (mode: string, status: string): Promise<boolean> => {
+            const client = {
+                has: (service: string) => service === 'WLANConfiguration:1',
+                call: (_service: string, action: string) =>
+                    Promise.resolve(
+                        action === 'X_AVM-DE_GetWPSInfo'
+                            ? { 'NewX_AVM-DE_WPSMode': mode, 'NewX_AVM-DE_WPSStatus': status }
+                            : { NewEnable: '1' },
+                    ),
+            };
+            const ctx = { client, log: { debug: () => undefined } } as unknown as Parameters<typeof checkSettings>[0];
+            const { findings } = await checkSettings(ctx, undefined, 'fb-guard');
+            return findings.some(f => f.id === 'wlan:wps');
+        };
+        assert.equal(await reported('other', 'off'), false);
+        assert.equal(await reported('stop', 'err_abort'), true);
+        assert.equal(await reported('', ''), false);
     });
 });
 
