@@ -140,8 +140,9 @@ export async function checkSettings(
         }
         if (i === 1) {
             const wps = await tryCall(ctx, svc, 'X_AVM-DE_GetWPSInfo');
-            const mode = (wps?.['NewX_AVM-DE_WPSMode'] || '').toLowerCase();
-            if (mode && !['stop', 'off', 'disabled'].includes(mode)) {
+            // ctx.log.info('WPS-Rohantwort: ' + JSON.stringify(wps));
+            const status = (wps?.['NewX_AVM-DE_WPSStatus'] || '').toLowerCase();
+            if (status && status !== 'off') {
                 findings.push({
                     id: 'wlan:wps',
                     category: 'settings',
