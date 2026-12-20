@@ -62,6 +62,7 @@ FRITZ!, FRITZ!Box, FRITZ!OS and MyFRITZ! are trademarks of FRITZ! GmbH. This pro
     ### **WORK IN PROGRESS**
 -->
 ### **WORK IN PROGRESS**
+* (Flyor) The overview is no longer sent twice on the same day
 * (Flyor) The settings page shows a clear hint instead of an error in the log while address, user or password are missing
 
 ### 0.1.3 (2026-11-03)

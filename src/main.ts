@@ -19,6 +19,7 @@ import { learnHomeIpv6, parseIpList } from './lib/ip';
 import { freshEvents, type SeenEvents } from './lib/logparser';
 import { Notifier, type SendResult } from './lib/notify';
 import { ICON as SEVERITY_ICON, esc, findingsHtml, summaryMessage } from './lib/render';
+import { nextSummary, summaryOffset } from './lib/schedule';
 import { AuthError, CertificateMismatchError, Tr064Client } from './lib/tr064/client';
 
 /** Failed runs in a row before the outage is reported. */
@@ -91,6 +92,7 @@ class FbGuard extends utils.Adapter {
     /** Older versions stored a different format: take the next read as baseline, without alerts. */
     private eventsSilent = false;
     private summaryTimer?: ioBroker.Timeout;
+    private summaryOffset = 0;
     private devicesCache?: { at: number; html: string };
     private lastUptime?: number;
     /** Runs in a row that failed because the box did not answer. */
@@ -150,24 +152,22 @@ class FbGuard extends utils.Adapter {
         every('intervalPorts', () => this.runPorts());
         every('intervalSettings', () => this.runSettings());
         every('intervalFirmware', () => this.runFirmware());
+        const uuid = (await this.getForeignObjectAsync('system.meta.uuid'))?.native?.uuid;
+        this.summaryOffset = summaryOffset(`${uuid ?? this.host}.${this.namespace}`);
         this.scheduleSummary();
     }
 
     /** Overview of all open findings, daily or weekly (Mondays) at a random time between 9:00 and 10:00. */
-    private scheduleSummary(): void {
+    private scheduleSummary(sentToday = false): void {
         const mode = this.config.summaryInterval;
         if (mode !== 'daily' && mode !== 'weekly') {
             return;
         }
-        const next = new Date();
-        next.setHours(9, randomInt(60), randomInt(60), 0);
-        while (next.getTime() <= Date.now() || (mode === 'weekly' && next.getDay() !== 1)) {
-            next.setDate(next.getDate() + 1);
-        }
+        const next = nextSummary(mode, this.summaryOffset, new Date(), sentToday);
         this.summaryTimer = this.setTimeout(() => {
             void this.enqueue(async () => {
                 await this.sendSummary();
-            }).then(() => this.scheduleSummary());
+            }).then(() => this.scheduleSummary(true));
         }, next.getTime() - Date.now());
     }
 

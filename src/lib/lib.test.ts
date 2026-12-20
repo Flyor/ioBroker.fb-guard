@@ -22,6 +22,7 @@ import { initI18n, locale, t } from './i18n';
 import { classifyIp, ipInList, parseIpList } from './ip';
 import { explainByName, explainPort } from './knowledge/ports';
 import { findingsHtml, summaryMessage } from './render';
+import { nextSummary, summaryOffset } from './schedule';
 import { classify, freshEvents, parseDeviceLog, parseDeviceLogXml } from './logparser';
 
 before(() => initI18n('en'));
@@ -421,6 +422,28 @@ describe('settings', () => {
         const xml = '<List><Username last_user="1">admin</Username><Username>fb-guard</Username></List>';
         assert.deepEqual(parseUserList(xml), ['admin', 'fb-guard']);
         assert.deepEqual(parseUserList(''), []);
+    });
+});
+
+describe('summary schedule', () => {
+    // 2026-12-14 is a Monday
+    const at = (day: number, h: number, m: number, s = 0): Date => new Date(2026, 11, day, h, m, s);
+    const offset = 23 * 60;
+
+    it('never sends twice on one day', () => {
+        assert.deepEqual(nextSummary('daily', offset, at(14, 9, 23), true), at(15, 9, 23));
+        assert.deepEqual(nextSummary('weekly', offset, at(14, 9, 23), true), at(21, 9, 23));
+        // the timer may fire slightly early
+        assert.deepEqual(nextSummary('weekly', offset, at(14, 9, 22, 59), true), at(21, 9, 23));
+    });
+
+    it('keeps its time after a restart', () => {
+        assert.deepEqual(nextSummary('weekly', offset, at(14, 8, 0), false), at(14, 9, 23));
+        assert.deepEqual(nextSummary('weekly', offset, at(14, 9, 25), false), at(21, 9, 23));
+        assert.deepEqual(nextSummary('daily', offset, at(14, 9, 25), false), at(15, 9, 23));
+        assert.equal(summaryOffset('a'), summaryOffset('a'));
+        assert.notEqual(summaryOffset('a'), summaryOffset('b'));
+        assert.ok(summaryOffset('a') < 3600);
     });
 });
 
