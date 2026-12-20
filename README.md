@@ -63,7 +63,7 @@ FRITZ!, FRITZ!Box, FRITZ!OS and MyFRITZ! are trademarks of FRITZ! GmbH. This pro
 -->
 ### 0.1.4 (2026-12-20)
 * (Flyor) Notifications via Matrix (adapter matrix-org)
-* (jolichter) WPS is recognized correctly, before it could be reported the wrong way round
+* (jolichter) The WPS check was the wrong way round on some boxes and now works correctly
 * (Flyor) The overview is no longer sent twice on the same day
 * (Flyor) The settings page shows a clear hint instead of an error in the log while address, user or password are missing
 
